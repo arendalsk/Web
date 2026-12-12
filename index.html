@@ -125,6 +125,7 @@
             font-weight: 500;
             transition: all 0.2s;
             white-space: nowrap;
+            cursor: pointer;
         }
 
         .btn-outline:hover {
@@ -142,6 +143,9 @@
             font-weight: 600;
             transition: transform 0.15s, filter 0.2s;
             white-space: nowrap;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
         }
 
         .btn-primary:hover {
@@ -377,13 +381,84 @@
             align-items: center;
             gap: 6px;
             color: var(--gold-accent);
-            text-decoration: none;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
             font-size: 0.88rem;
             font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
         }
 
         .read-more:hover {
             text-decoration: underline;
+        }
+
+        /* --- NYHETSVISNING (MODAL) --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-body {
+            padding: 24px 28px 28px 28px;
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .modal-text {
+            color: #d1d5db;
+            font-size: 0.98rem;
+            white-space: pre-line;
+            margin-bottom: 22px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         /* --- STØTTESPILLERE & SOSIALE MEDIER --- */
@@ -648,6 +723,27 @@
 
     </main>
 
+    <!-- SAKSVISNING (MODAL) -->
+    <div id="newsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <img id="modalImg" class="modal-img" src="" alt="">
+            <div class="modal-body">
+                <div class="modal-top">
+                    <div class="news-meta" style="margin-bottom: 0;">
+                        <span id="modalTag" class="tag"></span>
+                        <span id="modalDate"></span>
+                    </div>
+                    <button type="button" id="closeModalBtn" class="btn-outline">Lukk</button>
+                </div>
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalSummary" class="modal-text"></p>
+                <div class="modal-actions">
+                    <a id="modalDocLink" href="#" target="_blank" rel="noopener" class="btn-primary" style="display: none;">Åpne vedlagt dokument →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer>
         <div class="footer-inner">
@@ -672,6 +768,45 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
+        const newsModal = document.getElementById('newsModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const loadedNewsMap = new Map();
+
+        function openNewsModal(id, item) {
+            if (!item) return;
+            document.getElementById('modalImg').src = item.imageUrl || "";
+            document.getElementById('modalImg').alt = item.title || "";
+            document.getElementById('modalTag').textContent = item.tag || 'Nyhet';
+            document.getElementById('modalDate').textContent = item.dateText || '';
+            document.getElementById('modalTitle').textContent = item.title || '';
+            document.getElementById('modalSummary').textContent = item.summary || '';
+
+            const docLinkEl = document.getElementById('modalDocLink');
+            if (item.docUrl) {
+                docLinkEl.href = item.docUrl;
+                docLinkEl.style.display = 'inline-block';
+            } else {
+                docLinkEl.style.display = 'none';
+            }
+
+            if (id) {
+                history.replaceState(null, "", `#nyhet-${id}`);
+            }
+            newsModal.classList.add('open');
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.remove('open');
+            if (location.hash.startsWith("#nyhet-")) {
+                history.replaceState(null, "", location.pathname + location.search);
+            }
+        }
+
+        closeModalBtn.addEventListener('click', closeNewsModal);
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) closeNewsModal();
+        });
+
         async function loadNews() {
             const grid = document.getElementById('newsGrid');
             try {
@@ -684,23 +819,41 @@
                 }
 
                 grid.innerHTML = "";
-                snapshot.forEach((doc) => {
-                    const item = doc.data();
-                    grid.innerHTML += `
-                        <article class="news-card">
-                            <img class="news-card-img" src="${item.imageUrl}" alt="${item.title}">
-                            <div class="news-card-content">
-                                <div class="news-meta">
-                                    <span class="tag">${item.tag || 'Nyhet'}</span>
-                                    <span>${item.dateText || ''}</span>
-                                </div>
-                                <h3>${item.title}</h3>
-                                <p>${item.summary}</p>
-                                <a href="#nyhet-${doc.id}" class="read-more">Les hele saken →</a>
+                loadedNewsMap.clear();
+
+                snapshot.forEach((docSnap) => {
+                    const item = docSnap.data();
+                    loadedNewsMap.set(docSnap.id, item);
+
+                    const article = document.createElement('article');
+                    article.className = 'news-card';
+                    article.id = `nyhet-${docSnap.id}`;
+                    article.innerHTML = `
+                        <img class="news-card-img" src="${item.imageUrl}" alt="${item.title}">
+                        <div class="news-card-content">
+                            <div class="news-meta">
+                                <span class="tag">${item.tag || 'Nyhet'}</span>
+                                <span>${item.dateText || ''}</span>
                             </div>
-                        </article>
+                            <h3>${item.title}</h3>
+                            <p>${item.summary}</p>
+                            <button type="button" class="read-more">Les hele saken →</button>
+                        </div>
                     `;
+
+                    article.querySelector('.read-more').addEventListener('click', () => {
+                        openNewsModal(docSnap.id, item);
+                    });
+
+                    grid.appendChild(article);
                 });
+
+                if (location.hash.startsWith("#nyhet-")) {
+                    const targetId = location.hash.replace("#nyhet-", "");
+                    if (loadedNewsMap.has(targetId)) {
+                        openNewsModal(targetId, loadedNewsMap.get(targetId));
+                    }
+                }
             } catch (error) {
                 console.error("Feil ved henting av nyheter:", error);
                 grid.innerHTML = '<p style="color: var(--text-secondary);">Kunne ikke laste nyheter akkurat nå.</p>';
