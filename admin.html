@@ -116,6 +116,11 @@
             transition: border-color 0.2s;
         }
 
+        input[type="file"] {
+            padding: 8px;
+            font-size: 0.88rem;
+        }
+
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--gold-accent);
@@ -124,6 +129,23 @@
         textarea {
             min-height: 110px;
             resize: vertical;
+        }
+
+        .preview-box {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .preview-box.visible {
+            display: block;
+        }
+
+        .preview-box img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            object-fit: cover;
         }
 
         .btn {
@@ -135,11 +157,16 @@
             font-weight: 600;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: filter 0.2s;
+            transition: filter 0.2s, opacity 0.2s;
         }
 
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             filter: brightness(1.08);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .btn-outline {
@@ -186,6 +213,22 @@
 
         .news-item:last-child {
             border-bottom: none;
+        }
+
+        .news-item-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .news-thumb {
+            width: 56px;
+            height: 42px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--border-subtle);
+            flex-shrink: 0;
         }
 
         .news-item-title {
@@ -274,14 +317,17 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="imageUrl">Bilde-lenke (URL) – la stå tom for standard isbilde</label>
-                        <input type="url" id="imageUrl" placeholder="https://...">
+                        <label for="imageFile">Last opp bilde (valgfritt – bruker standard isbilde hvis tomt)</label>
+                        <input type="file" id="imageFile" accept="image/*">
+                        <div id="previewBox" class="preview-box">
+                            <img id="previewImg" src="" alt="Forhåndsvisning">
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="summary">Kort ingress (vises på forsiden)</label>
                         <textarea id="summary" placeholder="Skriv et kort sammendrag av saken..." required></textarea>
                     </div>
-                    <button type="submit" class="btn">Publiser nyhet</button>
+                    <button type="submit" id="submitBtn" class="btn">Publiser nyhet</button>
                     <p id="statusMsg" class="msg"></p>
                 </form>
             </div>
@@ -298,6 +344,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAxru6CDBviLBFepzpLYZPid8xvYyDAb28",
@@ -311,10 +358,25 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        const storage = getStorage(app);
 
         const loginBox = document.getElementById('loginBox');
         const adminPanel = document.getElementById('adminPanel');
         const logoutBtn = document.getElementById('logoutBtn');
+        const imageFileInput = document.getElementById('imageFile');
+        const previewBox = document.getElementById('previewBox');
+        const previewImg = document.getElementById('previewImg');
+
+        // Forhåndsvisning når bilde velges
+        imageFileInput.addEventListener('change', () => {
+            const file = imageFileInput.files[0];
+            if (file) {
+                previewImg.src = URL.createObjectURL(file);
+                previewBox.classList.add('visible');
+            } else {
+                previewBox.classList.remove('visible');
+            }
+        });
 
         // Sjekk innloggingsstatus
         onAuthStateChanged(auth, (user) => {
@@ -347,67 +409,18 @@
         // Logg ut
         logoutBtn.addEventListener('click', () => signOut(auth));
 
-        // Publiser nyhet
+        // Publiser nyhet (med bildeopplasting til Firebase Storage)
         document.getElementById('newsForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const statusMsg = document.getElementById('statusMsg');
-            statusMsg.textContent = "Lagrer...";
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
 
             const defaultImg = "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80";
+            let finalImageUrl = defaultImg;
 
             try {
-                await addDoc(collection(db, "news"), {
-                    title: document.getElementById('title').value,
-                    tag: document.getElementById('tag').value,
-                    dateText: document.getElementById('dateText').value,
-                    imageUrl: document.getElementById('imageUrl').value || defaultImg,
-                    summary: document.getElementById('summary').value,
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById('newsForm').reset();
-                statusMsg.textContent = "Nyheten er publisert!";
-                loadAdminNews();
-            } catch (err) {
-                statusMsg.textContent = "Kunne ikke lagre: " + err.message;
-            }
-        });
-
-        // Hent og vis liste i admin
-        async function loadAdminNews() {
-            const listEl = document.getElementById('adminNewsList');
-            try {
-                const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
-                const snapshot = await getDocs(q);
-
-                if (snapshot.empty) {
-                    listEl.innerHTML = "<p style='color:var(--text-secondary)'>Ingen nyheter lagret i Firebase ennå.</p>";
-                    return;
-                }
-
-                listEl.innerHTML = "";
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    const row = document.createElement('div');
-                    row.className = 'news-item';
-                    row.innerHTML = `
-                        <div>
-                            <div class="news-item-title">${data.title}</div>
-                            <div class="news-item-meta">${data.tag} · ${data.dateText}</div>
-                        </div>
-                        <button class="btn-danger">Slett</button>
-                    `;
-                    row.querySelector('button').addEventListener('click', async () => {
-                        if (confirm("Vil du slette denne nyheten?")) {
-                            await deleteDoc(doc(db, "news", docSnap.id));
-                            loadAdminNews();
-                        }
-                    });
-                    listEl.appendChild(row);
-                });
-            } catch (err) {
-                listEl.innerHTML = "<p style='color:#f87171'>Kunne ikke hente nyheter: " + err.message + "</p>";
-            }
-        }
-    </script>
-</body>
-</html>
+                const file = imageFileInput.files[0];
+                if (file) {
+                    statusMsg.textContent = "Laster opp bilde...";
+                    const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g
