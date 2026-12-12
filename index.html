@@ -537,6 +537,9 @@
     </style>
 </head>
 <body>
+    <div class="news-grid" id="newsGrid">
+    <p style="color: var(--text-secondary);">Laster nyheter...</p>
+</div>
 
     <!-- TOPPMENY -->
     <header class="navbar">
@@ -691,6 +694,58 @@
             <span>Kontakt: post@arendal-sk.no</span>
         </div>
     </footer>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+    const firebaseConfig = {
+        apiKey: "AIzaSyAxru6CDBviLBFepzpLYZPid8xvYyDAb28",
+        authDomain: "askweb-8d4ef.firebaseapp.com",
+        projectId: "askweb-8d4ef",
+        storageBucket: "askweb-8d4ef.firebasestorage.app",
+        messagingSenderId: "917228427409",
+        appId: "1:917228427409:web:5a206f0c5cd24829c98730"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function loadNews() {
+        const grid = document.getElementById('newsGrid');
+        try {
+            const q = query(collection(db, "news"), orderBy("createdAt", "desc"), limit(6));
+            const snapshot = await getDocs(q);
+
+            if (snapshot.empty) {
+                grid.innerHTML = '<p style="color: var(--text-secondary);">Ingen nyheter publisert ennå.</p>';
+                return;
+            }
+
+            grid.innerHTML = "";
+            snapshot.forEach((doc) => {
+                const item = doc.data();
+                grid.innerHTML += `
+                    <article class="news-card">
+                        <img class="news-card-img" src="${item.imageUrl}" alt="${item.title}">
+                        <div class="news-card-content">
+                            <div class="news-meta">
+                                <span class="tag">${item.tag || 'Nyhet'}</span>
+                                <span>${item.dateText || ''}</span>
+                            </div>
+                            <h3>${item.title}</h3>
+                            <p>${item.summary}</p>
+                            <a href="#nyhet-${doc.id}" class="read-more">Les hele saken →</a>
+                        </div>
+                    </article>
+                `;
+            });
+        } catch (error) {
+            console.error("Feil ved henting av nyheter:", error);
+            grid.innerHTML = '<p style="color: var(--text-secondary);">Kunne ikke laste nyheter akkurat nå.</p>';
+        }
+    }
+
+    loadNews();
+</script>
 </body>
 </html>
