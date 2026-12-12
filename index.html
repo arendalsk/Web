@@ -1,246 +1,952 @@
-<!-- CSS FOR MENY OG NEDTREKKSMENY -->
-<style>
-    .navbar {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background-color: rgba(15, 17, 17, 0.92);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-subtle);
-        padding: 0 24px;
-    }
-
-    .nav-container {
-        max-width: 1240px;
-        margin: 0 auto;
-        height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-    }
-
-    .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        color: var(--text-primary);
-        font-weight: 700;
-        font-size: 1.15rem;
-        letter-spacing: -0.02em;
-        min-width: 0;
-    }
-
-    .brand img {
-        height: 36px;
-        max-height: 36px;
-        width: auto;
-        max-width: 60px;
-        object-fit: contain;
-        flex-shrink: 0;
-    }
-
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        list-style: none;
-    }
-
-    .nav-item {
-        position: relative;
-    }
-
-    .nav-links > li > a,
-    .dropdown-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        text-decoration: none;
-        color: var(--text-secondary);
-        font-size: 0.9rem;
-        font-weight: 500;
-        padding: 8px 14px;
-        border-radius: 8px;
-        background: none;
-        border: none;
-        font-family: inherit;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-    .nav-links > li > a:hover,
-    .dropdown-toggle:hover {
-        color: var(--text-primary);
-        background-color: var(--bg-surface-hover);
-    }
-
-    .nav-links > li > a.active,
-    .dropdown-toggle.active {
-        background-color: var(--gold-accent);
-        color: var(--gold-text-dark);
-        font-weight: 600;
-    }
-
-    .dropdown-menu {
-        display: none;
-        position: absolute;
-        top: calc(100% + 6px);
-        left: 0;
-        min-width: 210px;
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 10px;
-        padding: 6px;
-        list-style: none;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-        z-index: 150;
-    }
-
-    .nav-item.open > .dropdown-menu {
-        display: block;
-    }
-
-    @media (hover: hover) and (min-width: 961px) {
-        .nav-item:hover > .dropdown-menu {
-            display: block;
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arendal Skøiteklub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0f1111;
+            --bg-surface: #181a1b;
+            --bg-surface-hover: #202325;
+            --border-subtle: #2a2d2f;
+            --gold-accent: #e5b869;
+            --gold-text-dark: #141414;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --badge-green-bg: rgba(16, 185, 129, 0.15);
+            --badge-green-text: #34d399;
         }
-    }
 
-    .dropdown-menu li a {
-        display: block;
-        padding: 9px 12px;
-        border-radius: 7px;
-        text-decoration: none;
-        color: var(--text-secondary);
-        font-size: 0.88rem;
-        font-weight: 500;
-        transition: all 0.15s ease;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .dropdown-menu li a:hover {
-        color: var(--text-primary);
-        background-color: var(--bg-surface-hover);
-    }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    .dropdown-menu li a.active {
-        color: var(--gold-accent);
-        background-color: rgba(229, 184, 105, 0.1);
-        font-weight: 600;
-    }
+        /* --- MODERN STICKY NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(15, 17, 17, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 24px;
+        }
 
-    .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-    }
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
 
-    .menu-toggle {
-        display: none;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-subtle);
-        color: var(--text-primary);
-        font-size: 1.25rem;
-        padding: 6px 11px;
-        border-radius: 8px;
-        cursor: pointer;
-        line-height: 1;
-    }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
 
-    @media (max-width: 960px) {
-        .menu-toggle {
-            display: block;
+        .brand img {
+            height: 36px;
+            max-height: 36px;
+            width: auto;
+            max-width: 60px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
         .nav-links {
-            display: none;
-            position: absolute;
-            top: 72px;
-            left: 0;
-            right: 0;
-            background-color: #141617;
-            border-bottom: 1px solid var(--border-subtle);
-            flex-direction: column;
-            align-items: stretch;
-            padding: 12px 16px 20px 16px;
-            gap: 4px;
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
         }
 
-        .nav-links.open {
-            display: flex;
+        .nav-item {
+            position: relative;
         }
 
         .nav-links > li > a,
         .dropdown-toggle {
-            width: 100%;
-            justify-content: space-between;
-            padding: 12px 14px;
-            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links > li > a:hover,
+        .dropdown-toggle:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .nav-links > li > a.active,
+        .dropdown-toggle.active {
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            font-weight: 600;
         }
 
         .dropdown-menu {
-            position: static;
-            box-shadow: none;
-            border: none;
-            background-color: rgba(255, 255, 255, 0.02);
-            padding: 2px 0 6px 14px;
-            margin-top: 2px;
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 220px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 6px;
+            list-style: none;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            z-index: 150;
         }
-    }
-</style>
 
-<!-- HTML FOR TOPPMENY -->
-<header class="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="brand">
-            <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
-            <span>Arendal Skøiteklub</span>
-        </a>
+        .nav-item.open > .dropdown-menu {
+            display: block;
+        }
 
-        <ul class="nav-links" id="navLinks">
-            <li class="nav-item" id="aboutDropdown">
-                <button type="button" class="dropdown-toggle" aria-expanded="false" onclick="toggleAboutDropdown(event)">
-                    Om klubben <span aria-hidden="true">▾</span>
-                </button>
-                <ul class="dropdown-menu">
-                    <li><a href="index.html#om">Om Arendal Skøiteklub</a></li>
-                    <li><a href="faq.html">FAQ (Ofte stilte spørsmål)</a></li>
-                    <li><a href="index.html#styret">Styre og kontakt</a></li>
-                </ul>
-            </li>
-            <li><a href="index.html#trening">Treningsgrupper</a></li>
-            <li><a href="index.html#bilder">Bilder</a></li>
-            <li><a href="index.html#klubblop">Klubbløp</a></li>
-            <li><a href="index.html#resultater">Resultater</a></li>
-            <li><a href="index.html#kontakt">Kontakt</a></li>
-        </ul>
+        @media (hover: hover) and (min-width: 961px) {
+            .nav-item:hover > .dropdown-menu {
+                display: block;
+            }
+        }
 
-        <div class="nav-actions">
-            <a href="admin.html" class="btn-outline">Nyhetsstyring</a>
-            <a href="index.html#bli-medlem" class="btn-primary">Bli Medlem</a>
-            <button type="button" class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Åpne meny">☰</button>
+        .dropdown-menu li a {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            border-color: #4b5563;
+            background-color: var(--bg-surface-hover);
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: transform 0.15s, filter 0.2s;
+            white-space: nowrap;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* Hamburgermeny-knapp (skjult på PC) */
+        .menu-toggle {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* --- HERO-SEKSJON --- */
+        .hero {
+            position: relative;
+            max-width: 1240px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero-card {
+            position: relative;
+            height: 460px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background-image: linear-gradient(to right, rgba(15, 17, 17, 0.92) 0%, rgba(15, 17, 17, 0.65) 45%, rgba(15, 17, 17, 0.2) 100%),
+                              url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 48px;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--badge-green-bg);
+            color: var(--badge-green-text);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--badge-green-text);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            color: #d1d5db;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- HOVEDCONTAINER --- */
+        .container {
+            max-width: 1240px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        /* 3 NØKKELKORT */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 56px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #3f4448;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-sub {
+            font-size: 0.82rem;
+            color: var(--gold-accent);
+            margin-top: 4px;
+        }
+
+        /* --- NYHETER --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .section-actions a.archive-link {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            border-color: #42474c;
+        }
+
+        .news-card-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .news-card-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            background-color: rgba(229, 184, 105, 0.12);
+            color: var(--gold-accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .news-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold-accent);
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* --- NYHETSVISNING (MODAL) --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-body {
+            padding: 24px 28px 28px 28px;
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .modal-text {
+            color: #d1d5db;
+            font-size: 0.98rem;
+            white-space: pre-line;
+            margin-bottom: 22px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- STØTTESPILLERE & SOSIALE MEDIER --- */
+        .community-strip {
+            margin-top: 64px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .community-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .community-info p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .community-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .pill-link:hover {
+            border-color: var(--gold-accent);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .pill-solidaritet {
+            border-left: 3px solid #ef4444;
+        }
+
+        .pill-grasrot {
+            border-left: 3px solid #38bdf8;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 32px 24px;
+            margin-top: 64px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* --- RESPONSIVITET (MOBIL & NETTBRETT) --- */
+        @media (max-width: 960px) {
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background-color: #141617;
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px 20px 16px;
+                gap: 4px;
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links > li > a,
+            .dropdown-toggle {
+                width: 100%;
+                justify-content: space-between;
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background-color: rgba(255, 255, 255, 0.02);
+                padding: 2px 0 6px 14px;
+            }
+
+            .brand {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+
+            .brand img {
+                height: 30px;
+                max-height: 30px;
+                max-width: 44px;
+            }
+
+            .nav-actions {
+                gap: 6px;
+            }
+
+            .btn-outline,
+            .btn-primary {
+                padding: 7px 10px;
+                font-size: 0.78rem;
+            }
+
+            .nav-admin-desktop {
+                display: none;
+            }
+
+            .hero,
+            .container {
+                padding: 0 16px;
+            }
+
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                height: auto;
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPPMENY -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
+                <span>Arendal Skøiteklub</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Nyheter</a></li>
+                <li class="nav-item" id="aboutDropdown">
+                    <button type="button" class="dropdown-toggle" aria-expanded="false" onclick="toggleAboutDropdown(event)">
+                        Om klubben <span aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="#om">Om Arendal Skøiteklub</a></li>
+                        <li><a href="faq.html">FAQ (Ofte stilte spørsmål)</a></li>
+                        <li><a href="#styret">Styre og kontakt</a></li>
+                    </ul>
+                </li>
+                <li><a href="#trening">Treningsgrupper</a></li>
+                <li><a href="#bilder">Bilder</a></li>
+                <li><a href="#klubblop">Klubbløp</a></li>
+                <li><a href="#resultater">Resultater</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="admin.html">Nyhetsstyring</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="admin.html" class="btn-outline nav-admin-desktop">Nyhetsstyring</a>
+                <a href="#bli-medlem" class="btn-primary">Bli Medlem</a>
+                <button type="button" class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Åpne meny">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO-SEKSJON -->
+    <section class="hero">
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Sesongen 2026/2027 er i gang på Myra
+                </div>
+                <h1>Fart, isglede og fellesskap i Arendal</h1>
+                <p>Fra rekrutt og skøyteskole til aktive løpere og veteraner. Bli med oss på isen denne vinteren!</p>
+                <div class="hero-buttons">
+                    <a href="#bli-medlem" class="btn-primary">Meld deg inn i dag</a>
+                    <a href="#trening" class="btn-outline">Se treningstider</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOVEDINNHOLD -->
+    <main class="container">
+
+        <!-- 3 NØKKELKORT -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-label">Neste klubbløp</div>
+                <div class="stat-value">Torsdag kl. 18:00</div>
+                <div class="stat-sub">Myra Kunstisbane · Påmelding ved oppmøte</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Fellestrening</div>
+                <div class="stat-value">Man &amp; Ons 17:30</div>
+                <div class="stat-sub">Alle treningsgrupper (Rekrutt – Veteran)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Utlånsutstyr</div>
+                <div class="stat-value">Klappskøyter &amp; brikker</div>
+                <div class="stat-sub">Mulighet for lån av skøyter for nye løpere</div>
+            </div>
+        </div>
+
+        <!-- NYHETER -->
+        <div class="section-header" id="nyheter">
+            <h2>Siste nytt</h2>
+            <div class="section-actions">
+                <a href="admin.html" class="btn-outline">Administrer nyheter</a>
+                <a href="#arkiv" class="archive-link">Se alle nyheter →</a>
+            </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+            <p style="color: var(--text-secondary);">Laster nyheter...</p>
+        </div>
+
+        <!-- STØTTESPILLERE & SOSIALE MEDIER -->
+        <section class="community-strip">
+            <div class="community-info">
+                <h3>Støtt og følg Arendal Skøiteklub</h3>
+                <p>Bidra via Grasrotandelen eller følg oss for oppdateringer fra isen.</p>
+            </div>
+            <div class="community-badges">
+                <a href="#" class="pill-link pill-solidaritet">Solidaritetsfondet ASK</a>
+                <a href="https://www.norsk-tipping.no/grasrotandelen" target="_blank" class="pill-link pill-grasrot">Grasrotandelen</a>
+                <a href="https://facebook.com" target="_blank" class="pill-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" class="pill-link">Instagram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SAKSVISNING (MODAL) -->
+    <div id="newsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <img id="modalImg" class="modal-img" src="" alt="">
+            <div class="modal-body">
+                <div class="modal-top">
+                    <div class="news-meta" style="margin-bottom: 0;">
+                        <span id="modalTag" class="tag"></span>
+                        <span id="modalDate"></span>
+                    </div>
+                    <button type="button" id="closeModalBtn" class="btn-outline">Lukk</button>
+                </div>
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalSummary" class="modal-text"></p>
+                <div class="modal-actions">
+                    <a id="modalDocLink" href="#" target="_blank" rel="noopener" class="btn-primary" style="display: none;">Åpne vedlagt dokument →</a>
+                </div>
+            </div>
         </div>
     </div>
-</header>
 
-<script>
-    function toggleAboutDropdown(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const item = document.getElementById('aboutDropdown');
-        const isOpen = item.classList.toggle('open');
-        item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', String(isOpen));
-    }
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <span>&copy; 2026 Arendal Skøiteklub · Myra Kunstisbane</span>
+            <span><a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">Nyhetsstyring</a> · Kontakt: post@arendal-sk.no</span>
+        </div>
+    </footer>
 
-    document.addEventListener('click', (e) => {
-        const item = document.getElementById('aboutDropdown');
-        if (item && !item.contains(e.target)) {
-            item.classList.remove('open');
-            item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+    <script>
+        function toggleAboutDropdown(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = document.getElementById('aboutDropdown');
+            const isOpen = item.classList.toggle('open');
+            item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', String(isOpen));
         }
-    });
-</script>
+
+        document.addEventListener('click', (e) => {
+            const item = document.getElementById('aboutDropdown');
+            if (item && !item.contains(e.target)) {
+                item.classList.remove('open');
+                item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAxru6CDBviLBFepzpLYZPid8xvYyDAb28",
+            authDomain: "askweb-8d4ef.firebaseapp.com",
+            projectId: "askweb-8d4ef",
+            storageBucket: "askweb-8d4ef.firebasestorage.app",
+            messagingSenderId: "917228427409",
+            appId: "1:917228427409:web:5a206f0c5cd24829c98730"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const newsModal = document.getElementById('newsModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const loadedNewsMap = new Map();
+
+        function openNewsModal(id, item) {
+            if (!item) return;
+            document.getElementById('modalImg').src = item.imageUrl || "";
+            document.getElementById('modalImg').alt = item.title || "";
+            document.getElementById('modalTag').textContent = item.tag || 'Nyhet';
+            document.getElementById('modalDate').textContent = item.dateText || '';
+            document.getElementById('modalTitle').textContent = item.title || '';
+            document.getElementById('modalSummary').textContent = item.summary || '';
+
+            const docLinkEl = document.getElementById('modalDocLink');
+            if (item.docUrl) {
+                docLinkEl.href = item.docUrl;
+                docLinkEl.style.display = 'inline-block';
+            } else {
+                docLinkEl.style.display = 'none';
+            }
+
+            if (id) {
+                history.replaceState(null, "", `#nyhet-${id}`);
+            }
+            newsModal.classList.add('open');
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.remove('open');
+            if (location.hash.startsWith("#nyhet-")) {
+                history.replaceState(null, "", location.pathname + location.search);
+            }
+        }
+
+        closeModalBtn.addEventListener('click', closeNewsModal);
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) closeNewsModal();
+        });
+
+        async function loadNews() {
+            const grid = document.getElementById('newsGrid');
+            try {
+                const q = query(collection(db, "news"), orderBy("createdAt", "desc"), limit(6));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    grid.innerHTML = '<p style="color: var(--text-secondary);">Ingen nyheter publisert ennå.</p>';
+                    return;
+                }
+
+                grid.innerHTML = "";
+                loadedNewsMap.clear();
+
+                snapshot.forEach((docSnap) => {
+                    const item = docSnap.data();
+                    loadedNewsMap.set(docSnap.id, item);
+
+                    const article = document.createElement('article');
+                    article.className = 'news-card';
+                    article.id = `nyhet-${docSnap.id}`;
+                    article.innerHTML = `
+                        <img class="news-card-img" src="${item.imageUrl}" alt="${item.title}">
+                        <div class="news-card-content">
+                            <div class="news-meta">
+                                <span class="tag">${item.tag || 'Nyhet'}</span>
+                                <span>${item.dateText || ''}</span>
+                            </div>
+                            <h3>${item.title}</h3>
+                            <p>${item.summary}</p>
+                            <button type="button" class="read-more">Les hele saken →</button>
+                        </div>
+                    `;
+
+                    article.querySelector('.read-more').addEventListener('click', () => {
+                        openNewsModal(docSnap.id, item);
+                    });
+
+                    grid.appendChild(article);
+                });
+
+                if (location.hash.startsWith("#nyhet-")) {
+                    const targetId = location.hash.replace("#nyhet-", "");
+                    if (loadedNewsMap.has(targetId)) {
+                        openNewsModal(targetId, loadedNewsMap.get(targetId));
+                    }
+                }
+            } catch (error) {
+                console.error("Feil ved henting av nyheter:", error);
+                grid.innerHTML = '<p style="color: var(--text-secondary);">Kunne ikke laste nyheter akkurat nå.</p>';
+            }
+        }
+
+        loadNews();
+    </script>
+</body>
+</html>
