@@ -423,4 +423,72 @@
                 const file = imageFileInput.files[0];
                 if (file) {
                     statusMsg.textContent = "Laster opp bilde...";
-                    const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g
+                    const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                    const storageRef = ref(storage, `news/${safeName}`);
+                    await uploadBytes(storageRef, file);
+                    finalImageUrl = await getDownloadURL(storageRef);
+                }
+
+                statusMsg.textContent = "Lagrer nyhet...";
+                await addDoc(collection(db, "news"), {
+                    title: document.getElementById('title').value,
+                    tag: document.getElementById('tag').value,
+                    dateText: document.getElementById('dateText').value,
+                    imageUrl: finalImageUrl,
+                    summary: document.getElementById('summary').value,
+                    createdAt: serverTimestamp()
+                });
+
+                document.getElementById('newsForm').reset();
+                previewBox.classList.remove('visible');
+                statusMsg.textContent = "Nyheten er publisert!";
+                loadAdminNews();
+            } catch (err) {
+                statusMsg.textContent = "Kunne ikke lagre: " + err.message;
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Hent og vis liste i admin
+        async function loadAdminNews() {
+            const listEl = document.getElementById('adminNewsList');
+            try {
+                const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    listEl.innerHTML = "<p style='color:var(--text-secondary)'>Ingen nyheter lagret i Firebase ennå.</p>";
+                    return;
+                }
+
+                listEl.innerHTML = "";
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const row = document.createElement('div');
+                    row.className = 'news-item';
+                    row.innerHTML = `
+                        <div class="news-item-left">
+                            <img class="news-thumb" src="${data.imageUrl}" alt="">
+                            <div>
+                                <div class="news-item-title">${data.title}</div>
+                                <div class="news-item-meta">${data.tag} · ${data.dateText}</div>
+                            </div>
+                        </div>
+                        <button class="btn-danger">Slett</button>
+                    `;
+                    row.querySelector('button').addEventListener('click', async () => {
+                        if (confirm("Vil du slette denne nyheten?")) {
+                            await deleteDoc(doc(db, "news", docSnap.id));
+                            loadAdminNews();
+                        }
+                    });
+                    listEl.appendChild(row);
+                });
+            } catch (err) {
+                listEl.innerHTML = "<p style='color:#f87171'>Kunne ikke hente nyheter: " + err.message + "</p>";
+            }
+        }
+    </script>
+</body>
+</html>
