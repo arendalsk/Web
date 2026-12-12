@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nyhetsadmin – Arendal Skøiteklub</title>
+    <title>Arendal Skøiteklub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0f1111;
-            --bg-surface: #181a1b;
+            --bg-main: #0f1111;          /* Dyp mørk bakgrunn som i utstyrssystemet */
+            --bg-surface: #181a1b;       /* Kort og flater */
             --bg-surface-hover: #202325;
-            --border-subtle: #2a2d2f;
-            --gold-accent: #e5b869;
+            --border-subtle: #2a2d2f;    /* Diskrete kantlinjer */
+            --gold-accent: #e5b869;      /* Varm gull/sandfarge fra knappene i utstyrsappen */
             --gold-text-dark: #141414;
             --text-primary: #f3f4f6;
             --text-secondary: #9ca3af;
-            --danger: #ef4444;
+            --badge-green-bg: rgba(16, 185, 129, 0.15);
+            --badge-green-text: #34d399;
         }
 
         * {
@@ -30,385 +31,667 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-main);
             color: var(--text-primary);
-            padding: 24px 16px;
-            line-height: 1.5;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
+        /* --- MODERN STICKY NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(15, 17, 17, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 24px;
         }
 
-        .topbar {
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            height: 72px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 32px;
+            justify-content: space-between;
+            gap: 16px;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            min-width: 0;
         }
 
         .brand img {
-            height: 32px;
-            max-height: 32px;
+            height: 36px;
+            max-height: 36px;
             width: auto;
-            max-width: 50px;
+            max-width: 60px;
             object-fit: contain;
+            flex-shrink: 0;
         }
 
-        .topbar-actions {
+        .nav-links {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            list-style: none;
         }
 
-        .card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
+        .nav-links a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
         }
 
-        h2 {
-            font-size: 1.25rem;
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .nav-links a.active {
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
             font-weight: 600;
-            margin-bottom: 18px;
         }
 
-        .form-group {
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #4b5563;
+            background-color: var(--bg-surface-hover);
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: transform 0.15s, filter 0.2s;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* Hamburgermeny-knapp (skjult på PC) */
+        .menu-toggle {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* --- HERO-SEKSJON --- */
+        .hero {
+            position: relative;
+            max-width: 1240px;
+            margin: 24px auto 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero-card {
+            position: relative;
+            height: 460px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background-image: linear-gradient(to right, rgba(15, 17, 17, 0.92) 0%, rgba(15, 17, 17, 0.65) 45%, rgba(15, 17, 17, 0.2) 100%),
+                              url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 48px;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--badge-green-bg);
+            color: var(--badge-green-text);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--badge-green-text);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
             margin-bottom: 16px;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
+        .hero p {
+            color: #d1d5db;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
         }
 
-        label {
-            display: block;
-            font-size: 0.85rem;
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* --- HOVEDCONTAINER --- */
+        .container {
+            max-width: 1240px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        /* 3 NØKKELKORT */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 56px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px 24px;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #3f4448;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
             color: var(--text-secondary);
             margin-bottom: 6px;
         }
 
-        input, select, textarea {
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-sub {
+            font-size: 0.82rem;
+            color: var(--gold-accent);
+            margin-top: 4px;
+        }
+
+        /* --- NYHETER --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            border-color: #42474c;
+        }
+
+        .news-card-img {
             width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .news-card-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            background-color: rgba(229, 184, 105, 0.12);
+            color: var(--gold-accent);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .news-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .news-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* --- STØTTESPILLERE & SOSIALE MEDIER --- */
+        .community-strip {
+            margin-top: 64px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .community-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .community-info p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .community-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
             background-color: var(--bg-main);
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--gold-accent);
-        }
-
-        textarea {
-            min-height: 110px;
-            resize: vertical;
-        }
-
-        .btn {
-            background-color: var(--gold-accent);
-            color: var(--gold-text-dark);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: filter 0.2s;
-        }
-
-        .btn:hover {
-            filter: brightness(1.08);
-        }
-
-        .btn-outline {
-            background-color: var(--bg-surface);
-            color: var(--text-primary);
-            border: 1px solid var(--border-subtle);
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
             text-decoration: none;
-            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: border-color 0.2s, background-color 0.2s;
         }
 
-        .btn-outline:hover {
+        .pill-link:hover {
+            border-color: var(--gold-accent);
             background-color: var(--bg-surface-hover);
         }
 
-        .btn-danger {
-            background-color: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 500;
-            flex-shrink: 0;
+        .pill-solidaritet {
+            border-left: 3px solid #ef4444;
         }
 
-        .btn-danger:hover {
-            background-color: rgba(239, 68, 68, 0.25);
+        .pill-grasrot {
+            border-left: 3px solid #38bdf8;
         }
 
-        .news-item {
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 32px 24px;
+            margin-top: 64px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
             gap: 16px;
         }
 
-        .news-item:last-child {
-            border-bottom: none;
-        }
+        /* --- RESPONSIVITET (MOBIL & NETTBRETT) --- */
+        @media (max-width: 960px) {
+            .navbar {
+                padding: 0 16px;
+            }
 
-        .news-item-title {
-            font-weight: 600;
-            font-size: 0.98rem;
-        }
+            .menu-toggle {
+                display: block;
+            }
 
-        .news-item-meta {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background-color: #141617;
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px 20px 16px;
+                gap: 4px;
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            }
 
-        .hidden {
-            display: none !important;
-        }
+            .nav-links.open {
+                display: flex;
+            }
 
-        .msg {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: var(--gold-accent);
-        }
+            .nav-links a {
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
 
-        @media (max-width: 600px) {
-            .form-row {
+            .brand {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+
+            .brand span {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .brand img {
+                height: 30px;
+                max-height: 30px;
+                max-width: 44px;
+            }
+
+            .nav-actions {
+                gap: 6px;
+            }
+
+            .btn-outline,
+            .btn-primary {
+                padding: 7px 10px;
+                font-size: 0.78rem;
+            }
+
+            .hero,
+            .container {
+                padding: 0 16px;
+            }
+
+            .quick-stats {
                 grid-template-columns: 1fr;
             }
-            .card {
-                padding: 18px;
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                height: auto;
+                padding: 32px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="topbar">
-            <div class="brand">
-                <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="ASK logo">
-                <span>Arendal SK – Nyhetsadmin</span>
-            </div>
-            <div class="topbar-actions">
-                <a href="index.html" class="btn-outline">← Til nettsiden</a>
-                <button id="logoutBtn" class="btn-outline hidden">Logg ut</button>
+
+    <!-- TOPPMENY -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
+                <span>Arendal Skøiteklub</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Nyheter</a></li>
+                <li><a href="#om">Om klubben</a></li>
+                <li><a href="#trening">Treningsgrupper</a></li>
+                <li><a href="#bilder">Bilder</a></li>
+                <li><a href="#klubblop">Klubbløp</a></li>
+                <li><a href="#resultater">Resultater</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#utstyr" class="btn-outline">Utstyr</a>
+                <a href="#bli-medlem" class="btn-primary">Bli Medlem</a>
+                <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Åpne meny">☰</button>
             </div>
         </div>
+    </header>
 
-        <!-- INNLOGGING -->
-        <div id="loginBox" class="card" style="max-width: 420px; margin: 40px auto;">
-            <h2>Logg inn</h2>
-            <form id="loginForm">
-                <div class="form-group">
-                    <label for="email">E-post</label>
-                    <input type="email" id="email" placeholder="webmaster@arendal-sk.no" required>
+    <!-- HERO-SEKSJON -->
+    <section class="hero">
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Sesongen 2026/2027 er i gang på Myra
                 </div>
-                <div class="form-group">
-                    <label for="password">Passord</label>
-                    <input type="password" id="password" required>
+                <h1>Fart, isglede og fellesskap i Arendal</h1>
+                <p>Fra rekrutt og skøyteskole til aktive løpere og veteraner. Bli med oss på isen denne vinteren!</p>
+                <div class="hero-buttons">
+                    <a href="#bli-medlem" class="btn-primary">Meld deg inn i dag</a>
+                    <a href="#trening" class="btn-outline">Se treningstider</a>
                 </div>
-                <button type="submit" class="btn" style="width: 100%;">Logg inn</button>
-                <p id="loginError" class="msg" style="color: #f87171;"></p>
-            </form>
-        </div>
-
-        <!-- ADMIN-PANEL (vises når innlogget) -->
-        <div id="adminPanel" class="hidden">
-            <div class="card">
-                <h2>Publiser ny sak</h2>
-                <form id="newsForm">
-                    <div class="form-group">
-                        <label for="title">Tittel</label>
-                        <input type="text" id="title" placeholder="F.eks. Klubbløp 15.01.2027" required>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="tag">Kategori</label>
-                            <select id="tag">
-                                <option value="Klubbløp">Klubbløp</option>
-                                <option value="Trening">Trening</option>
-                                <option value="Klubbinfo">Klubbinfo</option>
-                                <option value="Løpsrapport">Løpsrapport</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="dateText">Visningsdato</label>
-                            <input type="text" id="dateText" placeholder="F.eks. 12. desember 2026" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="imageUrl">Bilde-lenke (URL) – la stå tom for standard isbilde</label>
-                        <input type="url" id="imageUrl" placeholder="https://...">
-                    </div>
-                    <div class="form-group">
-                        <label for="summary">Kort ingress (vises på forsiden)</label>
-                        <textarea id="summary" placeholder="Skriv et kort sammendrag av saken..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn">Publiser nyhet</button>
-                    <p id="statusMsg" class="msg"></p>
-                </form>
-            </div>
-
-            <div class="card">
-                <h2>Publiserte nyheter</h2>
-                <div id="adminNewsList">Laster inn...</div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- FIREBASE SDK -->
+    <!-- HOVEDINNHOLD -->
+    <main class="container">
+
+        <!-- 3 NØKKELKORT -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-label">Neste klubbløp</div>
+                <div class="stat-value">Torsdag kl. 18:00</div>
+                <div class="stat-sub">Myra Kunstisbane · Påmelding ved oppmøte</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Fellestrening</div>
+                <div class="stat-value">Man &amp; Ons 17:30</div>
+                <div class="stat-sub">Alle treningsgrupper (Rekrutt – Veteran)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Utlånsutstyr</div>
+                <div class="stat-value">Klappskøyter &amp; brikker</div>
+                <div class="stat-sub">Mulighet for lån av skøyter for nye løpere</div>
+            </div>
+        </div>
+
+        <!-- NYHETER (hentes dynamisk fra Firebase) -->
+        <div class="section-header">
+            <h2>Siste nytt</h2>
+            <a href="#arkiv">Se alle nyheter →</a>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+            <p style="color: var(--text-secondary);">Laster nyheter...</p>
+        </div>
+
+        <!-- STØTTESPILLERE & SOSIALE MEDIER -->
+        <section class="community-strip">
+            <div class="community-info">
+                <h3>Støtt og følg Arendal Skøiteklub</h3>
+                <p>Bidra via Grasrotandelen eller følg oss for oppdateringer fra isen.</p>
+            </div>
+            <div class="community-badges">
+                <a href="#" class="pill-link pill-solidaritet">Solidaritetsfondet ASK</a>
+                <a href="https://www.norsk-tipping.no/grasrotandelen" target="_blank" class="pill-link pill-grasrot">Grasrotandelen</a>
+                <a href="https://facebook.com" target="_blank" class="pill-link">Facebook</a>
+                <a href="https://instagram.com" target="_blank" class="pill-link">Instagram</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <span>&copy; 2026 Arendal Skøiteklub · Myra Kunstisbane</span>
+            <span><a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">Admin</a> · Kontakt: post@arendal-sk.no</span>
+        </div>
+    </footer>
+
+    <!-- FIREBASE SDK FOR HENTING AV NYHETER -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-        // LIM INN DIN FIREBASE CONFIG HER:
         const firebaseConfig = {
-            apiKey: "DIN_API_KEY",
-            authDomain: "DITT_PROSJEKT.firebaseapp.com",
-            projectId: "DITT_PROSJEKT",
-            storageBucket: "DITT_PROSJEKT.appspot.com",
-            messagingSenderId: "DIN_SENDER_ID",
-            appId: "DIN_APP_ID"
+            apiKey: "AIzaSyAxru6CDBviLBFepzpLYZPid8xvYyDAb28",
+            authDomain: "askweb-8d4ef.firebaseapp.com",
+            projectId: "askweb-8d4ef",
+            storageBucket: "askweb-8d4ef.firebasestorage.app",
+            messagingSenderId: "917228427409",
+            appId: "1:917228427409:web:5a206f0c5cd24829c98730"
         };
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const db = getFirestore(app);
 
-        const loginBox = document.getElementById('loginBox');
-        const adminPanel = document.getElementById('adminPanel');
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        // Sjekk innloggingsstatus
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                loginBox.classList.add('hidden');
-                adminPanel.classList.remove('hidden');
-                logoutBtn.classList.remove('hidden');
-                loadAdminNews();
-            } else {
-                loginBox.classList.remove('hidden');
-                adminPanel.classList.add('hidden');
-                logoutBtn.classList.add('hidden');
-            }
-        });
-
-        // Logg inn
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            document.getElementById('loginError').textContent = "";
-
+        async function loadNews() {
+            const grid = document.getElementById('newsGrid');
             try {
-                await signInWithEmailAndPassword(auth, email, password);
-            } catch (err) {
-                document.getElementById('loginError').textContent = "Feil e-post eller passord.";
-            }
-        });
-
-        // Logg ut
-        logoutBtn.addEventListener('click', () => signOut(auth));
-
-        // Publiser nyhet
-        document.getElementById('newsForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const statusMsg = document.getElementById('statusMsg');
-            statusMsg.textContent = "Lagrer...";
-
-            const defaultImg = "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=80";
-
-            try {
-                await addDoc(collection(db, "news"), {
-                    title: document.getElementById('title').value,
-                    tag: document.getElementById('tag').value,
-                    dateText: document.getElementById('dateText').value,
-                    imageUrl: document.getElementById('imageUrl').value || defaultImg,
-                    summary: document.getElementById('summary').value,
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById('newsForm').reset();
-                statusMsg.textContent = "Nyheten er publisert!";
-                loadAdminNews();
-            } catch (err) {
-                statusMsg.textContent = "Kunne ikke lagre: " + err.message;
-            }
-        });
-
-        // Hent og vis liste i admin
-        async function loadAdminNews() {
-            const listEl = document.getElementById('adminNewsList');
-            try {
-                const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+                const q = query(collection(db, "news"), orderBy("createdAt", "desc"), limit(6));
                 const snapshot = await getDocs(q);
 
                 if (snapshot.empty) {
-                    listEl.innerHTML = "<p style='color:var(--text-secondary)'>Ingen nyheter lagret i Firebase ennå.</p>";
+                    grid.innerHTML = '<p style="color: var(--text-secondary);">Ingen nyheter publisert ennå.</p>';
                     return;
                 }
 
-                listEl.innerHTML = "";
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    const row = document.createElement('div');
-                    row.className = 'news-item';
-                    row.innerHTML = `
-                        <div>
-                            <div class="news-item-title">${data.title}</div>
-                            <div class="news-item-meta">${data.tag} · ${data.dateText}</div>
-                        </div>
-                        <button class="btn-danger">Slett</button>
+                grid.innerHTML = "";
+                snapshot.forEach((doc) => {
+                    const item = doc.data();
+                    grid.innerHTML += `
+                        <article class="news-card">
+                            <img class="news-card-img" src="${item.imageUrl}" alt="${item.title}">
+                            <div class="news-card-content">
+                                <div class="news-meta">
+                                    <span class="tag">${item.tag || 'Nyhet'}</span>
+                                    <span>${item.dateText || ''}</span>
+                                </div>
+                                <h3>${item.title}</h3>
+                                <p>${item.summary}</p>
+                                <a href="#nyhet-${doc.id}" class="read-more">Les hele saken →</a>
+                            </div>
+                        </article>
                     `;
-                    row.querySelector('button').addEventListener('click', async () => {
-                        if (confirm("Vil du slette denne nyheten?")) {
-                            await deleteDoc(doc(db, "news", docSnap.id));
-                            loadAdminNews();
-                        }
-                    });
-                    listEl.appendChild(row);
                 });
-            } catch (err) {
-                listEl.innerHTML = "<p style='color:#f87171'>Kunne ikke hente nyheter: " + err.message + "</p>";
+            } catch (error) {
+                console.error("Feil ved henting av nyheter:", error);
+                grid.innerHTML = '<p style="color: var(--text-secondary);">Kunne ikke laste nyheter akkurat nå.</p>';
             }
         }
+
+        loadNews();
     </script>
+
 </body>
 </html>
