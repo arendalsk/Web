@@ -67,6 +67,14 @@
             font-size: 1.15rem;
             letter-spacing: -0.02em;
             min-width: 0;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .brand:hover {
+            background-color: var(--bg-surface-hover);
+            color: var(--gold-accent);
         }
 
         .brand img {
@@ -644,6 +652,12 @@
                 gap: 8px;
             }
 
+            .brand span {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
             .brand img {
                 height: 30px;
                 max-height: 30px;
@@ -689,13 +703,12 @@
     <!-- TOPPMENY -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="brand">
+            <a href="index.html" class="brand" title="Til hovedsiden">
                 <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
                 <span>Arendal Skøiteklub</span>
             </a>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="#" class="active">Nyheter</a></li>
                 <li class="nav-item" id="aboutDropdown">
                     <button type="button" class="dropdown-toggle" aria-expanded="false" onclick="toggleAboutDropdown(event)">
                         Om klubben <span aria-hidden="true">▾</span>
