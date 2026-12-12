@@ -303,10 +303,10 @@
             padding: 0 24px;
         }
 
-        /* 3 NØKKELKORT */
+        /* NØKKELKORT */
         .quick-stats {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 16px;
             margin-bottom: 56px;
         }
@@ -316,7 +316,15 @@
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
             padding: 20px 24px;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        a.stat-card:hover {
+            border-color: var(--gold-accent);
+            transform: translateY(-2px);
         }
 
         .stat-card:hover {
@@ -756,22 +764,17 @@
     <!-- HOVEDINNHOLD -->
     <main class="container">
 
-        <!-- 3 NØKKELKORT -->
+        <!-- NØKKELKORT -->
         <div class="quick-stats">
-            <div class="stat-card">
+            <a href="https://isonen.no/?offset=0&organizer=Arendal+Sk%C3%B8iteklub" target="_blank" rel="noopener" class="stat-card">
                 <div class="stat-label">Neste klubbløp</div>
-                <div class="stat-value">Torsdag kl. 18:00</div>
-                <div class="stat-sub">Myra Kunstisbane · Påmelding ved oppmøte</div>
-            </div>
+                <div class="stat-value">Se løp &amp; påmelding på iSonen →</div>
+                <div class="stat-sub">Arendal Skøiteklub på iSonen</div>
+            </a>
             <div class="stat-card">
-                <div class="stat-label">Fellestrening</div>
-                <div class="stat-value">Man &amp; Ons 17:30</div>
-                <div class="stat-sub">Alle treningsgrupper (Rekrutt – Veteran)</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Utlånsutstyr</div>
-                <div class="stat-value">Klappskøyter &amp; brikker</div>
-                <div class="stat-sub">Mulighet for lån av skøyter for nye løpere</div>
+                <div class="stat-label">Treningstider</div>
+                <div class="stat-value">Tir &amp; Tor kl. 18:00 · Lør &amp; Søn kl. 10:00</div>
+                <div class="stat-sub">Myra Kunstisbane · Alle treningsgrupper</div>
             </div>
         </div>
 
@@ -779,7 +782,6 @@
         <div class="section-header" id="nyheter">
             <h2>Siste nytt</h2>
             <div class="section-actions">
-                <a href="admin.html" class="btn-outline">Administrer nyheter</a>
                 <a href="#arkiv" class="archive-link">Se alle nyheter →</a>
             </div>
         </div>
