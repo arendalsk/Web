@@ -65,6 +65,14 @@
             font-size: 1.15rem;
             letter-spacing: -0.02em;
             min-width: 0;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .brand:hover {
+            background-color: var(--bg-surface-hover);
+            color: var(--gold-accent);
         }
 
         .brand img {
@@ -372,8 +380,26 @@
             padding-top: 14px;
         }
 
-        .faq-answer p + p {
+        .faq-answer p + p,
+        .faq-answer p + ul,
+        .faq-answer ul + p {
             margin-top: 10px;
+        }
+
+        .faq-answer ul {
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .faq-answer a {
+            color: var(--gold-accent);
+            text-decoration: none;
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
         }
 
         .empty-state {
@@ -497,13 +523,12 @@
     <!-- TOPPMENY -->
     <header class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="brand">
+            <a href="index.html" class="brand" title="Til hovedsiden">
                 <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
                 <span>Arendal Skøiteklub</span>
             </a>
 
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html#nyheter">Nyheter</a></li>
                 <li class="nav-item open" id="aboutDropdown">
                     <button type="button" class="dropdown-toggle active" aria-expanded="true" onclick="toggleAboutDropdown(event)">
                         Om klubben <span aria-hidden="true">▾</span>
@@ -540,91 +565,97 @@
                 <span>/</span>
                 <span>FAQ</span>
             </div>
-            <h1>Ofte stilte spørsmål</h1>
-            <p>Her finner du svar på vanlige spørsmål om medlemskap, treninger på Myra Kunstisbane, skøyteutstyr og klubbløp i Arendal Skøiteklub.</p>
+            <h1>Frequently Asked Questions</h1>
+            <p>Ofte stilte spørsmål om treningstider, medlemskap, skøytebanen, lisens og medlemsfordeler i Arendal Skøiteklub.</p>
         </div>
 
         <!-- SØK OG KATEGORIFILTER -->
         <div class="controls-card">
-            <input type="search" id="faqSearch" class="search-input" placeholder="Søk etter spørsmål, utstyr, trening, medlemskap...">
+            <input type="search" id="faqSearch" class="search-input" placeholder="Søk etter treningstider, medlemskap, lisens, skøytebanen...">
             <div class="filter-pills" id="categoryPills">
                 <button type="button" class="filter-btn active" data-category="alle">Alle</button>
-                <button type="button" class="filter-btn" data-category="Medlemskap">Medlemskap</button>
                 <button type="button" class="filter-btn" data-category="Trening">Trening</button>
-                <button type="button" class="filter-btn" data-category="Utstyr">Utstyr</button>
-                <button type="button" class="filter-btn" data-category="Klubbløp">Klubbløp</button>
+                <button type="button" class="filter-btn" data-category="Medlemskap">Medlemskap</button>
+                <button type="button" class="filter-btn" data-category="Skøytebanen">Skøytebanen</button>
+                <button type="button" class="filter-btn" data-category="Lisens">Lisens</button>
             </div>
         </div>
 
         <!-- SPØRSMÅL OG SVAR -->
         <div class="faq-list" id="faqList">
-            <article class="faq-item" data-category="Medlemskap">
-                <div class="faq-header">
-                    <span class="faq-cat">Medlemskap</span>
-                    <h2 class="faq-question-title">Hvordan blir jeg medlem i Arendal Skøiteklub?</h2>
-                </div>
-                <div class="faq-answer">
-                    <p>Du kan ta kontakt med klubben eller møte opp på isen på Myra Kunstisbane for å prøve en trening først. Ved innmelding registreres du som medlem gjennom klubbens medlemsrutiner og idrettens systemer.</p>
-                </div>
-            </article>
-
             <article class="faq-item" data-category="Trening">
                 <div class="faq-header">
                     <span class="faq-cat">Trening</span>
-                    <h2 class="faq-question-title">Må jeg være god på skøyter for å begynne?</h2>
+                    <h2 class="faq-question-title">Når er klubbens treningstider?</h2>
                 </div>
                 <div class="faq-answer">
-                    <p>Nei, absolutt ikke. Vi har grupper og tilbud tilpasset ulike nivåer – fra nybegynnere og rekrutter til mer erfarne løpere og veteraner. Trenere og hjelpere tilpasser øvelsene etter ferdighet og trygghet på isen.</p>
-                </div>
-            </article>
-
-            <article class="faq-item" data-category="Utstyr">
-                <div class="faq-header">
-                    <span class="faq-cat">Utstyr</span>
-                    <h2 class="faq-question-title">Kan jeg låne skøyter eller utstyr i starten?</h2>
-                </div>
-                <div class="faq-answer">
-                    <p>Klubben har utlånsutstyr tilgjengelig for løpere som trenger det i oppstartsfasen. Ta gjerne kontakt på forhånd eller snakk med trenerne ved oppmøte på Myra, så hjelper vi deg med å finne riktig størrelse og type.</p>
-                </div>
-            </article>
-
-            <article class="faq-item" data-category="Utstyr">
-                <div class="faq-header">
-                    <span class="faq-cat">Utstyr</span>
-                    <h2 class="faq-question-title">Hva slags skøyter og klær bør jeg ha på trening?</h2>
-                </div>
-                <div class="faq-answer">
-                    <p>Kle deg i lag som gir god bevegelighet og holder deg varm uten at det blir for klamt. Hansker/votter er viktig, og hjelm anbefales for yngre løpere og nybegynnere. Skøyter bør være godt slipt og passe foten uten for mye slark.</p>
-                </div>
-            </article>
-
-            <article class="faq-item" data-category="Klubbløp">
-                <div class="faq-header">
-                    <span class="faq-cat">Klubbløp</span>
-                    <h2 class="faq-question-title">Hvordan foregår klubbløpene, og hvem kan delta?</h2>
-                </div>
-                <div class="faq-answer">
-                    <p>Klubbløpene er lavterskel og åpne for klubbens løpere på tvers av aldre og nivåer. Det viktigste er å ha det gøy på isen, kjenne på løpsfølelsen og sette personlige rekorder i trygge rammer.</p>
-                </div>
-            </article>
-
-            <article class="faq-item" data-category="Trening">
-                <div class="faq-header">
-                    <span class="faq-cat">Trening</span>
-                    <h2 class="faq-question-title">Hva skjer hvis isen eller været gjør at trening må endres?</h2>
-                </div>
-                <div class="faq-answer">
-                    <p>Siden treningene foregår på utendørs kunstisbane på Myra, kan værforhold og isarbeid av og til påvirke tidspunkt eller gjennomføring. Følg med på nyhetene på forsiden og klubbens kanaler for siste oppdatering.</p>
+                    <p><strong>Klubbens treningstider:</strong></p>
+                    <ul>
+                        <li><strong>Tirsdag:</strong> 18:00–19:00</li>
+                        <li><strong>Torsdag:</strong> 18:00–19:00</li>
+                        <li><strong>Lørdag:</strong> 10:00–11:00</li>
+                        <li><strong>Søndag:</strong> 10:00–11:00</li>
+                    </ul>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Medlemskap">
                 <div class="faq-header">
                     <span class="faq-cat">Medlemskap</span>
-                    <h2 class="faq-question-title">Hvordan kan jeg støtte Arendal Skøiteklub?</h2>
+                    <h2 class="faq-question-title">Hva koster det å være medlem?</h2>
                 </div>
                 <div class="faq-answer">
-                    <p>Du kan støtte klubben blant annet ved å velge Arendal Skøiteklub som Grasrotmottaker hos Norsk Tipping, bidra til klubbens arbeid og fond, eller delta på dugnader og arrangementer.</p>
+                    <ul>
+                        <li><strong>Rekrutter og barn t.o.m 12 år:</strong> kr. 500,- (inkluderer lisens og sesongkort til skøytebanen)</li>
+                        <li><strong>Øvrige aktive (junior C og eldre):</strong> kr. 1000,-</li>
+                        <li><strong>Støttemedlemmer:</strong> kr. 250,-</li>
+                    </ul>
+                    <p>Bli medlem her: <a href="https://medlemskap.nif.no/Start/Index/23606" target="_blank" rel="noopener">medlemskap.nif.no/Start/Index/23606</a></p>
+                    <p>Husk at Arendal kommune har et tilbud om økonomisk støtte. Les om <a href="https://www.arendal.kommune.no" target="_blank" rel="noopener">Fritidskassa – Arendal kommune</a>.</p>
+                    <p>Du kan lese om skøyteskolen under <a href="index.html#trening">Treningsgrupper</a>.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Skøytebanen">
+                <div class="faq-header">
+                    <span class="faq-cat">Skøytebanen</span>
+                    <h2 class="faq-question-title">Hva koster inngangen til skøytebanen?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>Til og med 12 års alder er inngang til skøytebanen inkludert i medlemskap. Be om sesongkort.</p>
+                    <p>Mer info om skøytebanen finner du hos <a href="https://www.arendal.kommune.no" target="_blank" rel="noopener">Arendal kommune</a>.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Lisens">
+                <div class="faq-header">
+                    <span class="faq-cat">Lisens</span>
+                    <h2 class="faq-question-title">Hvordan bestiller jeg lisens?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>Norges Skøyteforbund pålegger alle utøvere som deltar i konkurranse og trening (inkl. Skøyteskole) om å løse lisens for hver sesong. Dette er viktig ift. forsikring.</p>
+                    <p>Husk at man må løse lisens selv om man er under 12 år og lisensen er gratis. Lisensen kan kjøpes av den enkelte utøver under <strong>Min side</strong> i Min Idrett.</p>
+                    <p>
+                        <a href="https://www.skoyteforbundet.no/lisens/lisenspriser/" target="_blank" rel="noopener">Lisenspriser hos Norges Skøyteforbund</a> ·
+                        <a href="https://www.skoyteforbundet.no/lisens/" target="_blank" rel="noopener">Mer informasjon om lisensen</a>
+                    </p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Medlemskap">
+                <div class="faq-header">
+                    <span class="faq-cat">Medlemskap</span>
+                    <h2 class="faq-question-title">Hva er fordelene ved å være medlem?</h2>
+                </div>
+                <div class="faq-answer">
+                    <p>Som medlem i Arendal Skøiteklub er du en del av et trivelig treningsmiljø lokalisert rundt kunstisbanen på Myra. I tillegg har du en del økonomiske fordeler:</p>
+                    <ul>
+                        <li>Gratis inngang for barn til Skøytebanen.</li>
+                        <li>Klubbens medlemmer har rabatt på treningsklubben Atletica.</li>
+                        <li>Klubben dekker mye startkontingenter og reiser for utøvere, trenere, lagledere og funksjonærer.</li>
+                        <li>Klubben dekker kurs for trenere og funksjonærer.</li>
+                        <li>Gratis utlånsskøyter for barn.</li>
+                    </ul>
                 </div>
             </article>
         </div>
@@ -637,7 +668,7 @@
         <section class="help-box">
             <div>
                 <h2>Fant du ikke svaret du lette etter?</h2>
-                <p>Send oss en e-post, så hjelper vi deg gjerne videre.</p>
+                <p>Arendal Skøiteklub · Arendal og omegn kunstisbane, 4848 Myra, Arendal · Org.nr. 983 907 989</p>
             </div>
             <a href="mailto:post@arendal-sk.no" class="btn-primary">Kontakt klubben</a>
         </section>
