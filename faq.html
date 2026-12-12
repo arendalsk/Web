@@ -322,18 +322,18 @@
             font-weight: 600;
         }
 
-        /* --- FAQ-LISTE (ACCORDION) --- */
+        /* --- FAQ-LISTE (ALLTID ÅPEN) --- */
         .faq-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .faq-item {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            overflow: hidden;
+            padding: 22px 24px;
             transition: border-color 0.2s ease;
         }
 
@@ -341,31 +341,11 @@
             border-color: #3f4448;
         }
 
-        .faq-item.open {
-            border-color: rgba(229, 184, 105, 0.5);
-        }
-
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            padding: 20px 22px;
-            text-align: left;
-            font-family: inherit;
-            font-size: 1.02rem;
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            cursor: pointer;
-        }
-
-        .faq-question-left {
+        .faq-header {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
+            margin-bottom: 12px;
         }
 
         .faq-cat {
@@ -378,39 +358,18 @@
             font-weight: 600;
         }
 
-        .faq-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-subtle);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold-accent);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-
-        .faq-item.open .faq-icon {
-            transform: rotate(45deg);
-            background-color: var(--gold-accent);
-            color: var(--gold-text-dark);
-            border-color: var(--gold-accent);
+        .faq-question-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.35;
         }
 
         .faq-answer {
-            display: none;
-            padding: 0 22px 22px 22px;
             color: #d1d5db;
             font-size: 0.94rem;
             border-top: 1px solid var(--border-subtle);
-            padding-top: 16px;
-        }
-
-        .faq-item.open .faq-answer {
-            display: block;
+            padding-top: 14px;
         }
 
         .faq-answer p + p {
@@ -454,6 +413,7 @@
         footer {
             border-top: 1px solid var(--border-subtle);
             padding: 32px 24px;
+            margin-top: 64px;
             color: var(--text-secondary);
             font-size: 0.85rem;
         }
@@ -543,6 +503,7 @@
             </a>
 
             <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#nyheter">Nyheter</a></li>
                 <li class="nav-item open" id="aboutDropdown">
                     <button type="button" class="dropdown-toggle active" aria-expanded="true" onclick="toggleAboutDropdown(event)">
                         Om klubben <span aria-hidden="true">▾</span>
@@ -558,10 +519,11 @@
                 <li><a href="index.html#klubblop">Klubbløp</a></li>
                 <li><a href="index.html#resultater">Resultater</a></li>
                 <li><a href="index.html#kontakt">Kontakt</a></li>
+                <li><a href="admin.html">Nyhetsstyring</a></li>
             </ul>
 
             <div class="nav-actions">
-                <a href="admin.html" class="btn-outline">Nyhetsstyring</a>
+                <a href="admin.html" class="btn-outline nav-admin-desktop">Nyhetsstyring</a>
                 <a href="index.html#bli-medlem" class="btn-primary">Bli Medlem</a>
                 <button type="button" class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Åpne meny">☰</button>
             </div>
@@ -597,91 +559,70 @@
         <!-- SPØRSMÅL OG SVAR -->
         <div class="faq-list" id="faqList">
             <article class="faq-item" data-category="Medlemskap">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Medlemskap</span>
-                        <span>Hvordan blir jeg medlem i Arendal Skøiteklub?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Medlemskap</span>
+                    <h2 class="faq-question-title">Hvordan blir jeg medlem i Arendal Skøiteklub?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Du kan ta kontakt med klubben eller møte opp på isen på Myra Kunstisbane for å prøve en trening først. Ved innmelding registreres du som medlem gjennom klubbens medlemsrutiner og idrettens systemer.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Trening">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Trening</span>
-                        <span>Må jeg være god på skøyter for å begynne?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Trening</span>
+                    <h2 class="faq-question-title">Må jeg være god på skøyter for å begynne?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Nei, absolutt ikke. Vi har grupper og tilbud tilpasset ulike nivåer – fra nybegynnere og rekrutter til mer erfarne løpere og veteraner. Trenere og hjelpere tilpasser øvelsene etter ferdighet og trygghet på isen.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Utstyr">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Utstyr</span>
-                        <span>Kan jeg låne skøyter eller utstyr i starten?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Utstyr</span>
+                    <h2 class="faq-question-title">Kan jeg låne skøyter eller utstyr i starten?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Klubben har utlånsutstyr tilgjengelig for løpere som trenger det i oppstartsfasen. Ta gjerne kontakt på forhånd eller snakk med trenerne ved oppmøte på Myra, så hjelper vi deg med å finne riktig størrelse og type.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Utstyr">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Utstyr</span>
-                        <span>Hva slags skøyter og klær bør jeg ha på trening?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Utstyr</span>
+                    <h2 class="faq-question-title">Hva slags skøyter og klær bør jeg ha på trening?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Kle deg i lag som gir god bevegelighet og holder deg varm uten at det blir for klamt. Hansker/votter er viktig, og hjelm anbefales for yngre løpere og nybegynnere. Skøyter bør være godt slipt og passe foten uten for mye slark.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Klubbløp">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Klubbløp</span>
-                        <span>Hvordan foregår klubbløpene, og hvem kan delta?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Klubbløp</span>
+                    <h2 class="faq-question-title">Hvordan foregår klubbløpene, og hvem kan delta?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Klubbløpene er lavterskel og åpne for klubbens løpere på tvers av aldre og nivåer. Det viktigste er å ha det gøy på isen, kjenne på løpsfølelsen og sette personlige rekorder i trygge rammer.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Trening">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Trening</span>
-                        <span>Hva skjer hvis isen eller været gjør at trening må endres?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Trening</span>
+                    <h2 class="faq-question-title">Hva skjer hvis isen eller været gjør at trening må endres?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Siden treningene foregår på utendørs kunstisbane på Myra, kan værforhold og isarbeid av og til påvirke tidspunkt eller gjennomføring. Følg med på nyhetene på forsiden og klubbens kanaler for siste oppdatering.</p>
                 </div>
             </article>
 
             <article class="faq-item" data-category="Medlemskap">
-                <button type="button" class="faq-question" aria-expanded="false">
-                    <span class="faq-question-left">
-                        <span class="faq-cat">Medlemskap</span>
-                        <span>Hvordan kan jeg støtte Arendal Skøiteklub?</span>
-                    </span>
-                    <span class="faq-icon">+</span>
-                </button>
+                <div class="faq-header">
+                    <span class="faq-cat">Medlemskap</span>
+                    <h2 class="faq-question-title">Hvordan kan jeg støtte Arendal Skøiteklub?</h2>
+                </div>
                 <div class="faq-answer">
                     <p>Du kan støtte klubben blant annet ved å velge Arendal Skøiteklub som Grasrotmottaker hos Norsk Tipping, bidra til klubbens arbeid og fond, eller delta på dugnader og arrangementer.</p>
                 </div>
@@ -727,17 +668,8 @@
             }
         });
 
-        // Trekkspill (accordion)
-        const faqItems = document.querySelectorAll('.faq-item');
-        faqItems.forEach((item) => {
-            const btn = item.querySelector('.faq-question');
-            btn.addEventListener('click', () => {
-                const isOpen = item.classList.toggle('open');
-                btn.setAttribute('aria-expanded', String(isOpen));
-            });
-        });
-
         // Filtrering på kategori og søketekst
+        const faqItems = document.querySelectorAll('.faq-item');
         const searchInput = document.getElementById('faqSearch');
         const categoryPills = document.querySelectorAll('.filter-btn');
         const emptyState = document.getElementById('emptyState');
