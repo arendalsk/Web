@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofte stilte spørsmål (FAQ) – Arendal Skøiteklub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0f1111;
+            --bg-surface: #181a1b;
+            --bg-surface-hover: #202325;
+            --border-subtle: #2a2d2f;
+            --gold-accent: #e5b869;
+            --gold-text-dark: #141414;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(15, 17, 17, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 24px;
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            min-width: 0;
+        }
+
+        .brand img {
+            height: 36px;
+            max-height: 36px;
+            width: auto;
+            max-width: 60px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-links > li > a,
+        .dropdown-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: none;
+            border: none;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links > li > a:hover,
+        .dropdown-toggle:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .nav-links > li > a.active,
+        .dropdown-toggle.active {
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            font-weight: 600;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 220px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 6px;
+            list-style: none;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            z-index: 150;
+        }
+
+        .nav-item.open > .dropdown-menu {
+            display: block;
+        }
+
+        @media (hover: hover) and (min-width: 961px) {
+            .nav-item:hover > .dropdown-menu {
+                display: block;
+            }
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-surface-hover);
+        }
+
+        .dropdown-menu li a.current {
+            color: var(--gold-accent);
+            background-color: rgba(229, 184, 105, 0.12);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-surface);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-outline:hover {
+            border-color: #4b5563;
+            background-color: var(--bg-surface-hover);
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: transform 0.15s, filter 0.2s;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            padding: 6px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* --- HOVEDINNHOLD --- */
+        .container {
+            max-width: 920px;
+            margin: 48px auto 72px auto;
+            padding: 0 24px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .breadcrumb a {
+            color: var(--gold-accent);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 680px;
+        }
+
+        /* --- SØK OG KATEGORIER --- */
+        .controls-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+            border-color: #4b5563;
+        }
+
+        .filter-btn.active {
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            border-color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        /* --- FAQ-LISTE (ACCORDION) --- */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+
+        .faq-item:hover {
+            border-color: #3f4448;
+        }
+
+        .faq-item.open {
+            border-color: rgba(229, 184, 105, 0.5);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            padding: 20px 22px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+        }
+
+        .faq-question-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .faq-cat {
+            align-self: flex-start;
+            background-color: rgba(229, 184, 105, 0.12);
+            color: var(--gold-accent);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.73rem;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background-color: var(--gold-accent);
+            color: var(--gold-text-dark);
+            border-color: var(--gold-accent);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 22px 22px 22px;
+            color: #d1d5db;
+            font-size: 0.94rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 16px;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-answer p + p {
+            margin-top: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* --- KONTAKTKORT --- */
+        .help-box {
+            margin-top: 40px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 24px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .help-box h2 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .help-box p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 32px 24px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        @media (max-width: 960px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background-color: #141617;
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px 20px 16px;
+                gap: 4px;
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links > li > a,
+            .dropdown-toggle {
+                width: 100%;
+                justify-content: space-between;
+                padding: 12px 14px;
+                font-size: 0.95rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background-color: rgba(255, 255, 255, 0.02);
+                padding: 2px 0 6px 14px;
+            }
+
+            .brand {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+
+            .brand img {
+                height: 30px;
+                max-height: 30px;
+                max-width: 44px;
+            }
+
+            .btn-outline,
+            .btn-primary {
+                padding: 7px 10px;
+                font-size: 0.78rem;
+            }
+
+            .container {
+                padding: 0 16px;
+                margin-top: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPPMENY -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="ASK_gold_triangel_uten_bakgrunn.png" alt="Arendal Skøiteklub logo">
+                <span>Arendal Skøiteklub</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li class="nav-item open" id="aboutDropdown">
+                    <button type="button" class="dropdown-toggle active" aria-expanded="true" onclick="toggleAboutDropdown(event)">
+                        Om klubben <span aria-hidden="true">▾</span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#om">Om Arendal Skøiteklub</a></li>
+                        <li><a href="faq.html" class="current">FAQ (Ofte stilte spørsmål)</a></li>
+                        <li><a href="index.html#styret">Styre og kontakt</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#trening">Treningsgrupper</a></li>
+                <li><a href="index.html#bilder">Bilder</a></li>
+                <li><a href="index.html#klubblop">Klubbløp</a></li>
+                <li><a href="index.html#resultater">Resultater</a></li>
+                <li><a href="index.html#kontakt">Kontakt</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="admin.html" class="btn-outline">Nyhetsstyring</a>
+                <a href="index.html#bli-medlem" class="btn-primary">Bli Medlem</a>
+                <button type="button" class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Åpne meny">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOVEDINNHOLD -->
+    <main class="container">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="index.html">Forside</a>
+                <span>/</span>
+                <span>Om klubben</span>
+                <span>/</span>
+                <span>FAQ</span>
+            </div>
+            <h1>Ofte stilte spørsmål</h1>
+            <p>Her finner du svar på vanlige spørsmål om medlemskap, treninger på Myra Kunstisbane, skøyteutstyr og klubbløp i Arendal Skøiteklub.</p>
+        </div>
+
+        <!-- SØK OG KATEGORIFILTER -->
+        <div class="controls-card">
+            <input type="search" id="faqSearch" class="search-input" placeholder="Søk etter spørsmål, utstyr, trening, medlemskap...">
+            <div class="filter-pills" id="categoryPills">
+                <button type="button" class="filter-btn active" data-category="alle">Alle</button>
+                <button type="button" class="filter-btn" data-category="Medlemskap">Medlemskap</button>
+                <button type="button" class="filter-btn" data-category="Trening">Trening</button>
+                <button type="button" class="filter-btn" data-category="Utstyr">Utstyr</button>
+                <button type="button" class="filter-btn" data-category="Klubbløp">Klubbløp</button>
+            </div>
+        </div>
+
+        <!-- SPØRSMÅL OG SVAR -->
+        <div class="faq-list" id="faqList">
+            <article class="faq-item" data-category="Medlemskap">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Medlemskap</span>
+                        <span>Hvordan blir jeg medlem i Arendal Skøiteklub?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Du kan ta kontakt med klubben eller møte opp på isen på Myra Kunstisbane for å prøve en trening først. Ved innmelding registreres du som medlem gjennom klubbens medlemsrutiner og idrettens systemer.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Trening">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Trening</span>
+                        <span>Må jeg være god på skøyter for å begynne?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Nei, absolutt ikke. Vi har grupper og tilbud tilpasset ulike nivåer – fra nybegynnere og rekrutter til mer erfarne løpere og veteraner. Trenere og hjelpere tilpasser øvelsene etter ferdighet og trygghet på isen.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Utstyr">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Utstyr</span>
+                        <span>Kan jeg låne skøyter eller utstyr i starten?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Klubben har utlånsutstyr tilgjengelig for løpere som trenger det i oppstartsfasen. Ta gjerne kontakt på forhånd eller snakk med trenerne ved oppmøte på Myra, så hjelper vi deg med å finne riktig størrelse og type.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Utstyr">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Utstyr</span>
+                        <span>Hva slags skøyter og klær bør jeg ha på trening?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Kle deg i lag som gir god bevegelighet og holder deg varm uten at det blir for klamt. Hansker/votter er viktig, og hjelm anbefales for yngre løpere og nybegynnere. Skøyter bør være godt slipt og passe foten uten for mye slark.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Klubbløp">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Klubbløp</span>
+                        <span>Hvordan foregår klubbløpene, og hvem kan delta?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Klubbløpene er lavterskel og åpne for klubbens løpere på tvers av aldre og nivåer. Det viktigste er å ha det gøy på isen, kjenne på løpsfølelsen og sette personlige rekorder i trygge rammer.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Trening">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Trening</span>
+                        <span>Hva skjer hvis isen eller været gjør at trening må endres?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Siden treningene foregår på utendørs kunstisbane på Myra, kan værforhold og isarbeid av og til påvirke tidspunkt eller gjennomføring. Følg med på nyhetene på forsiden og klubbens kanaler for siste oppdatering.</p>
+                </div>
+            </article>
+
+            <article class="faq-item" data-category="Medlemskap">
+                <button type="button" class="faq-question" aria-expanded="false">
+                    <span class="faq-question-left">
+                        <span class="faq-cat">Medlemskap</span>
+                        <span>Hvordan kan jeg støtte Arendal Skøiteklub?</span>
+                    </span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Du kan støtte klubben blant annet ved å velge Arendal Skøiteklub som Grasrotmottaker hos Norsk Tipping, bidra til klubbens arbeid og fond, eller delta på dugnader og arrangementer.</p>
+                </div>
+            </article>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            Fant ingen spørsmål som matchet søket eller kategorien. Prøv et annet søkeord eller velg «Alle».
+        </div>
+
+        <!-- KONTAKTKORT -->
+        <section class="help-box">
+            <div>
+                <h2>Fant du ikke svaret du lette etter?</h2>
+                <p>Send oss en e-post, så hjelper vi deg gjerne videre.</p>
+            </div>
+            <a href="mailto:post@arendal-sk.no" class="btn-primary">Kontakt klubben</a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <span>&copy; 2026 Arendal Skøiteklub · Myra Kunstisbane</span>
+            <span><a href="admin.html" style="color: var(--text-secondary); text-decoration: none;">Nyhetsstyring</a> · Kontakt: post@arendal-sk.no</span>
+        </div>
+    </footer>
+
+    <script>
+        function toggleAboutDropdown(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const item = document.getElementById('aboutDropdown');
+            const isOpen = item.classList.toggle('open');
+            item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', String(isOpen));
+        }
+
+        document.addEventListener('click', (e) => {
+            const item = document.getElementById('aboutDropdown');
+            if (item && !item.contains(e.target)) {
+                item.classList.remove('open');
+                item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Trekkspill (accordion)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach((item) => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                const isOpen = item.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(isOpen));
+            });
+        });
+
+        // Filtrering på kategori og søketekst
+        const searchInput = document.getElementById('faqSearch');
+        const categoryPills = document.querySelectorAll('.filter-btn');
+        const emptyState = document.getElementById('emptyState');
+        let activeCategory = 'alle';
+
+        function filterFaqs() {
+            const queryText = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            faqItems.forEach((item) => {
+                const matchesCategory = activeCategory === 'alle' || item.dataset.category === activeCategory;
+                const textContent = item.textContent.toLowerCase();
+                const matchesSearch = !queryText || textContent.includes(queryText);
+
+                if (matchesCategory && matchesSearch) {
+                    item.style.display = '';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        categoryPills.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                categoryPills.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.category;
+                filterFaqs();
+            });
+        });
+
+        searchInput.addEventListener('input', filterFaqs);
+    </script>
+</body>
+</html>
